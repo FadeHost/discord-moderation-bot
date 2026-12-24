@@ -1,6 +1,7 @@
 import { ApplicationFlagsBitField, Client, GatewayIntentBits, Events, MessageFlags, Partials, REST, Routes } from 'discord.js';
 import { commands, handleButton, handleCommand } from './src/commands.js';
 import { forget, protect, protectEdit } from './src/protection.js';
+import { installRaidProtection } from './src/raid-protection.js';
 
 const token = (process.env.DISCORD_TOKEN || '').trim();
 if (!token) {
@@ -38,6 +39,7 @@ const client = new Client({
   partials: [Partials.Message],
 });
 
+installRaidProtection(client);
 client.once(Events.ClientReady, async (c) => {
   console.log(`[moderation-bot] online as ${c.user.tag} in ${c.guilds.cache.size} server(s)`);
   console.log(readsMessages
